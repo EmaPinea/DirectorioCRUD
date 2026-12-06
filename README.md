@@ -1,52 +1,133 @@
-# Directorio de usuarios — CRUD con API REST
 
-Aplicación de Programación Web con HTML, CSS y JavaScript nativo. Consume `https://jsonplaceholder.typicode.com/users` mediante `fetch()`.
+# Directorio de usuarios - CRUD con API REST
 
-## Ejecutar
+Aplicación desarrollada para la asignatura de Programación Web utilizando HTML, CSS y JavaScript nativo. Consume la API REST pública JSONPlaceholder mediante fetch() e implementa las cuatro operaciones CRUD.
 
-En VS Code abre la carpeta y ejecuta `index.html` con Live Server. Alternativamente, con Python instalado, ejecuta `python -m http.server 8000` y abre http://localhost:8000.
+## Tecnologías utilizadas
 
-Con Docker Desktop iniciado:
+- HTML5
+- CSS3
+- JavaScript
+- API REST JSONPlaceholder
+- Docker y Nginx
+- Git y GitHub
 
-```bash
-docker build -t directorio-crud .
-docker run --rm -d --name directorio-crud -p 8080:80 directorio-crud
-```
+## API utilizada
 
-Abre http://localhost:8080. Para detener el contenedor: `docker stop directorio-crud`.
+https://jsonplaceholder.typicode.com/users
 
-## Operaciones
+## Operaciones CRUD
 
-| Operación | Método | Ruta |
-|---|---|---|
+| Operación | Método HTTP | Ruta |
+|-----------|-------------|------|
 | Consultar | GET | /users |
 | Crear | POST | /users |
 | Actualizar | PATCH | /users/1 |
-| Eliminar | DELETE | /users/2 |
+| Eliminar | DELETE | /users/4 |
 
-La búsqueda por ID filtra el arreglo local. Se usa un arreglo en memoria para reflejar las operaciones simuladas sin recargar la página. Los usuarios creados reciben un ID local único y se pueden modificar o eliminar localmente, porque el servidor no los conserva. Para verificar PATCH y DELETE reales en Network, utiliza registros originales (por ejemplo IDs 1 y 2). Volver a cargar desde la API o recargar la página descarta los cambios de la sesión.
+## Funcionalidades
 
-## Evidencias
+- Consultar usuarios de la API REST.
+- Registrar nuevos usuarios.
+- Buscar usuarios por ID.
+- Actualizar los datos de un usuario.
+- Eliminar usuarios con confirmación previa.
+- Mostrar mensajes de éxito y error.
+- Actualizar la tabla mediante la manipulación del DOM sin recargar la página.
 
-1. Abre DevTools (F12), pestaña Network, filtro Fetch/XHR.
-2. Carga usuarios: GET, respuesta esperada 200.
-3. Crea un usuario de prueba: POST, respuesta esperada 201.
-4. Edita el usuario original ID 1: PATCH, respuesta esperada 200.
-5. Elimina el usuario original ID 2: DELETE, respuesta esperada 200.
-6. Registra las respuestas reales y toma capturas de la aplicación, Headers, Payload (POST/PATCH), Response y Console. Si aparece OPTIONS, es una solicitud previa de CORS.
-7. Prueba una desconexión mediante Network > Offline y restaura Online después; registra el mensaje de error real.
+## Ejecución local
 
-## GitHub
+Abrir la carpeta del proyecto en Visual Studio Code y ejecutar el archivo index.html mediante Live Server.
 
-Crea un repositorio vacío y copia su URL HTTPS. En la carpeta del proyecto:
+## Ejecución con Docker
+
+Construir la imagen:
 
 ```bash
-git init
-git add .
-git commit -m "Implementar CRUD de usuarios con API REST y Docker"
-git branch -M main
-git remote add origin URL_DE_TU_REPOSITORIO
-git push -u origin main
+docker build -t directorio-crud .
 ```
 
-Reemplaza `URL_DE_TU_REPOSITORIO` por la URL real. No se requiere instalar dependencias JavaScript. Se necesita conexión a Internet para consumir la API.
+Crear y ejecutar el contenedor:
+
+```bash
+docker run -d --name directorio-crud -p 4242:80 directorio-crud
+```
+
+Verificar el contenedor:
+
+```bash
+docker ps
+```
+
+Abrir la aplicación en el navegador:
+
+http://localhost:4242
+
+Para detener el contenedor:
+
+```bash
+docker stop directorio-crud
+```
+
+Para volver a iniciarlo:
+
+```bash
+docker start directorio-crud
+```
+
+## Docker Hub
+
+La imagen se encuentra publicada en:
+
+https://hub.docker.com/r/ejacome9/directorio-crud
+
+Descargar la imagen:
+
+```bash
+docker pull ejacome9/directorio-crud:1.0
+```
+
+Ejecutar la imagen descargada, utilizando un puerto diferente si el 4242 está ocupado:
+
+```bash
+docker run -d --name crud-descargado -p 4243:80 ejacome9/directorio-crud:1.0
+```
+
+Abrir http://localhost:4243
+
+## Pruebas de funcionamiento
+
+Para verificar las peticiones HTTP se utilizaron las herramientas de desarrollo del navegador (F12), especialmente Console y Network.
+
+| Prueba | Método | Estado HTTP obtenido |
+|--------|--------|----------------------|
+| Consultar usuarios | GET | 200 OK |
+| Crear usuario | POST | 201 Created |
+| Actualizar usuario | PATCH | 200 OK |
+| Eliminar usuario | DELETE | 200 OK |
+
+También se realizó una prueba sin conexión a Internet para comprobar el manejo de errores mediante catch().
+
+## Consideraciones
+
+JSONPlaceholder es una API de pruebas que simula las operaciones de creación, actualización y eliminación, pero no almacena permanentemente los cambios.
+
+Por esta razón, se utiliza un arreglo local para conservar temporalmente los registros y actualizar la interfaz.
+
+Los cambios se pierden al recargar la página o consultar nuevamente los datos originales de la API.
+
+Se requiere conexión a Internet para consumir la API REST.
+
+## Repositorio GitHub
+
+https://github.com/EmaPinea/DirectorioCRUD
+
+## Autor
+
+Emanuel Alejandro Jácome Pineda
+
+Universidad de las Fuerzas Armadas - ESPE
+
+Ingeniería en Software
+
+Programación Web - 2026
