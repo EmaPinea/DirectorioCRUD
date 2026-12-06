@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directorio de usuarios</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <main class="contenedor">
+
+        <h1>Directorio de usuarios - CRUD</h1>
+
+        <section class="panel">
+
+            <h2 id="tituloFormulario">Registrar usuario</h2>
+
+            <form id="formRegistro">
+
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" required>
+
+                <label for="correo">Correo electrónico:</label>
+                <input type="email" id="correo" required>
+
+                <label for="telefono">Teléfono:</label>
+                <input type="tel" id="telefono" required>
+
+                <div class="acciones">
+                    <button type="submit" id="btnGuardar" disabled>
+                        Crear usuario
+                    </button>
+
+                    <button type="button" id="btnCancelar" hidden>
+                        Cancelar edición
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Usuarios registrados</h2>
+
+            <div class="acciones">
+
+                <button id="btnCargar">Cargar usuarios</button>
+
+                <input type="number" id="idUsuario" placeholder="Ingrese ID">
+
+                <button id="btnBuscar" disabled>Buscar</button>
+
+                <button id="btnLimpiar" disabled>Limpiar</button>
+
+            </div>
+
+            <p id="mensaje">Presiona Cargar usuarios para comenzar.</p>
+
+            <p id="totalUsuarios">Total de usuarios: 0</p>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Correo</th>
+                            <th>Teléfono</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usuarios">
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/app.js" defer></script>
+</body>
+</html>

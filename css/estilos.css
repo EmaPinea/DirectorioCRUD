@@ -1,0 +1,117 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 20px;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    color: #17365b;
+}
+
+h2 {
+    color: #17365b;
+}
+
+/* Contenedores */
+
+.panel {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+/* Formulario */
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid gray;
+    border-radius: 5px;
+}
+
+/* Botones */
+
+button {
+    background-color: #1d4ed8;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #17365b;
+}
+
+button:disabled {
+    background-color: gray;
+}
+
+button.eliminar {
+    background-color: red;
+}
+
+.acciones {
+    text-align: center;
+}
+
+#idUsuario {
+    width: 130px;
+}
+
+/* Mensajes */
+
+#mensaje {
+    text-align: center;
+}
+
+.exito {
+    color: green;
+}
+
+.error {
+    color: red;
+}
+
+/* Tabla */
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+th, td {
+    border: 1px solid #cccccc;
+    padding: 10px;
+}
+
+th {
+    background-color: #17365b;
+    color: white;
+}
